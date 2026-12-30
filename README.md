@@ -6,7 +6,6 @@
 
 
 
-> **Snapshot age matters:** the bundled executable, DLL, and COM records were collected in January 2021. Signature and VirusTotal fields are historical observations, not current trust or malware verdicts. Verify files with current tools before acting on a security decision.
 
 ## Run the local catalog
 
