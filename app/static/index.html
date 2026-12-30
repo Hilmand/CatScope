@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <meta name="description" content="CatScope — a local Windows PE and COM metadata catalogue. Search a historical offline snapshot on your own computer.">
+  <title>CatScope — Local PE &amp; COM Catalog</title>
+  <link rel="icon" type="image/svg+xml" href="/cat-mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CatScope home">
+      <img src="/cat-mark.svg" alt="" width="42" height="42">
+      <span><strong>CatScope</strong><small>Windows PE &amp; COM catalog</small></span>
+    </a>
+    <div class="search-wrap">
+      <label class="sr-only" for="search">Search catalog</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" autocomplete="off" placeholder="Search filenames, vendors, paths, hashes…" aria-describedby="search-hint">
+      <kbd>Ctrl K</kbd>
+      <span id="search-hint" class="sr-only">Searches names, paths, hashes, vendors and signatures.</span>
+    </div>
+    <div class="local-status"><span class="live-dot"></span><span><b>LOCAL INDEX</b><small>Offline · on this device</small></span></div>
+  </header>
+
+  <nav class="tabs" aria-label="Catalog type">
+    <button class="tab active" data-type="exe" aria-selected="true">PE executables</button>
+    <button class="tab" data-type="dll" aria-selected="false">DLLs</button>
+    <button class="tab" data-type="com" aria-selected="false">COM objects</button>
+    <span class="tabs-note">Search only the bundled snapshot</span>
+  </nav>
+
+  <main class="page-shell">
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> LOCAL WINDOWS ARTIFACT INDEX <span class="snapshot-tag">HISTORICAL SNAPSHOT</span></div>
+        <h1>Know what’s <span>inside.</span></h1>
+        <p class="lede">Explore executable, library and COM metadata from the bundled archive. Search stays on this computer.</p>
+      </div>
+      <div class="intro-actions"><button id="export" class="button secondary" type="button" title="Export the matching records as CSV">Export results <span aria-hidden="true">↗</span></button><a id="data-download" class="button secondary" href="/downloads/catscope-executables.csv.zip">Download data <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Bundled catalogue totals">
+      <article class="stat-card"><div class="stat-top"><span>PE executables</span><span class="stat-icon">01</span></div><strong id="count-exe">—</strong><small>Bundled records</small><i class="spark spark-a"></i></article>
+      <article class="stat-card"><div class="stat-top"><span>Dynamic libraries</span><span class="stat-icon">02</span></div><strong id="count-dll">—</strong><small>Bundled records</small><i class="spark spark-b"></i></article>
+      <article class="stat-card"><div class="stat-top"><span>COM registrations</span><span class="stat-icon">03</span></div><strong id="count-com">—</strong><small>Bundled records</small><i class="spark spark-c"></i></article>
+      <article class="stat-card snapshot-card"><div class="stat-top"><span>Snapshot date</span><span class="stat-icon">◷</span></div><strong>Jan <span>2021</span></strong><small>Not a live threat feed</small><i class="orbit"></i></article>
+    </section>
+
+    <section class="notice" role="note">
+      <span class="notice-mark">!</span><p><strong>Historical data, not a current verdict.</strong> Signature and VirusTotal fields reflect the archived collection only. Re-check suspicious files with trusted, up-to-date tools before making a security decision.</p>
+      <button id="dismiss-notice" aria-label="Dismiss note" type="button">×</button>
+    </section>
+
+    <section class="workspace" aria-label="Catalog browser">
+      <aside class="filters panel">
+        <div class="panel-heading"><div><span class="eyebrow">REFINE</span><h2>Filters</h2></div><button id="clear-filters" class="text-button" type="button">Reset</button></div>
+        <div class="filter-group"><h3>Signature status</h3>
+          <label class="check-row"><input type="radio" name="signature" value="all" checked><span>All records</span></label>
+          <label class="check-row"><input type="radio" name="signature" value="signed"><span>Signed / verified</span></label>
+          <label class="check-row"><input type="radio" name="signature" value="other"><span>Other / unverified</span></label>
+          <label class="check-row"><input type="radio" name="signature" value="unknown"><span>Not assessed</span></label>
+        </div>
+        <div class="filter-tip"><span class="tip-icon">⌕</span><p>Try a filename, vendor, CLSID, SHA-256, or part of a Windows path.</p></div>
+        <div class="local-stamp"><span class="live-dot"></span><span><b>No cloud connection</b><small>Catalog queried on this device</small></span></div>
+      </aside>
+
+      <section class="results panel" aria-labelledby="records-title">
+        <div class="results-head"><div><span class="eyebrow" id="view-kicker">EXECUTABLE INDEX</span><h2 id="records-title">Catalog records <small id="result-count">Loading…</small></h2></div><label class="page-size-label">Rows <select id="page-size" aria-label="Rows per page"><option>25</option><option>50</option><option>100</option></select></label></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Artifact</th><th scope="col">Publisher / description</th><th scope="col">Signature snapshot</th><th scope="col">Path</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="records"><tr><td colspan="5" class="loading">Reading the local archive…</td></tr></tbody></table></div>
+        <div class="pagination"><span id="page-label">—</span><div><button id="prev" class="pager" type="button" aria-label="Previous page">‹</button><button id="next" class="pager" type="button" aria-label="Next page">›</button></div></div>
+      </section>
+
+      <aside class="inspector panel" aria-labelledby="inspector-title">
+        <div class="panel-heading inspector-heading"><div><span class="eyebrow">RECORD VIEW</span><h2 id="inspector-title">Artifact details</h2></div><button id="close-inspector" class="close-button" type="button" aria-label="Close details">×</button></div>
+        <div id="inspector-content" class="inspector-content"><div class="empty-inspector"><div class="cat-orbit"><img src="/cat-mark.svg" alt="" width="72" height="72"></div><strong>Select a record</strong><p>Choose a row to inspect its metadata and hashes.</p></div></div>
+        <div class="inspector-foot"><span class="tiny-dot"></span> SOURCE: BUNDLED ARCHIVE <span>·</span> LOCAL ONLY</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>CatScope <span class="footer-version">v2.0</span> · A local-first catalog utility</span><span>Dataset provenance and MIT notices are documented in README.md.</span></footer>
+  </main>
+</body>
+</html>
