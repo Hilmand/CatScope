@@ -36,13 +36,6 @@ The PowerShell collection tools are in `script/`. They were inherited and adapte
 
 In particular, the executable collector can launch scanned programs when execution mode is enabled; running unknown binaries can destabilize a system or cause unwanted behavior. The COM collector's `-create_instance` option is explicitly unsafe and can destabilize or crash Windows. Keep those options disabled unless you fully understand and accept the risk. The optional Sigcheck/VirusTotal feature is subject to VirusTotal's terms of service; the legacy code does not submit samples by default.
 
-## Provenance, rebranding, and license
-
-CatScope is a new name and local catalog interface for a rebranded, adapted repository. It is **not** a claim that the historical dataset was collected by the current maintainer. The source collector code and bundled snapshots originate from **Strontic / @strontic20**, collected around January 2021. Original record content and its embedded author/source fields have not been rewritten. The previous web interface was not included in the supplied archive; CatScope's browser UI is a new local implementation.
-
-New CatScope packaging and UI maintenance: **Akbar Nasir**. Add your GitHub repository URL/profile after creating the repository; no GitHub identity or remote URL has been invented in this package.
-
-Original MIT copyright and license notices are retained in `LICENSE` and the inherited script headers as required. Parts of this project remain subject to the original MIT notice; consult that file before redistributing.
 
 ## Project layout
 
