@@ -1,7 +1,8 @@
 # CatScope
 
 **A local-first Windows PE and COM metadata catalog.** CatScope lets you search a bundled historical archive in a browser served only from your own computer. It does not require an account, cloud service, database, Node.js, or third-party Python packages.
-![Uploading image.png…]()
+<img width="1775" height="857" alt="image" src="https://github.com/user-attachments/assets/15447cd2-229d-4bd6-9c70-5e09c0f46f01" />
+
 
 > **Snapshot age matters:** the bundled executable, DLL, and COM records were collected in January 2021. Signature and VirusTotal fields are historical observations, not current trust or malware verdicts. Verify files with current tools before acting on a security decision.
 
